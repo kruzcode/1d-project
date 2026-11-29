@@ -122,7 +122,7 @@ def queue_cat(t):
  # Define a function that finds extra recommendations, ordered with QUEUE TIME as the outermost loop
 # Used when sorting by queue time
 def filter_recommendations_queue(attractions_list, theme_choice, queue_choice, top_rec):
-    # Initialise out as an empty list
+    # Initialise out as an empty list in this function
     out = []
     # Loop over each acceptable queue category
     # Outermost loop, so results are grouped by QUEUE TIME
@@ -145,7 +145,7 @@ def filter_recommendations_queue(attractions_list, theme_choice, queue_choice, t
 # Define a function that finds extra recommendations, ordered with THEME as the outermost loop
 # Used when NOT sorting by queue time
 def filter_recommendations_theme(attractions_list, theme_choice, queue_choice, top_rec):
-    # Initialise out as an empty list (again)
+    # Initialise out as an empty list in this function
     out = []
     # Loop over each chosen theme
     # Outermost loop, so results are grouped by THEME
