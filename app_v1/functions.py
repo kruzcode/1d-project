@@ -17,11 +17,11 @@ def init_dialogue():
     st.session_state.save_toggle_state = False
 
     # Reset all current to empty
-    st.session_state.d_height = (0, 250)
-    st.session_state.d_theme = [] 
-    st.session_state.d_queue = 120
-    st.session_state.d_h_enable = False
-    st.session_state.d_tog = False
+    st.session_state.input_height_range = (0, 250)
+    st.session_state.input_theme_selection = [] 
+    st.session_state.input_queue_range = 120
+    st.session_state.input_height_toggle = False
+    st.session_state.input_toggle_state = False
 
 # Decorator: turns the function below into a pop-up dialog titled "Filters" that can't be dismissed by clicking outside it
 @st.dialog("Filters", dismissible=False)  
@@ -38,23 +38,23 @@ def filter_dialog():
         default=st.session_state.save_theme_selection,
         # Hide the label text so only the pills are visible
         label_visibility="collapsed",
-        # Unique key called 'd_theme' that identifies this widget in session state
-        key='d_theme')
+        # Unique key called 'input_theme_selection' that identifies this widget in session state
+        key='input_theme_selection')
     # Show a slider for queue preference, which starts at the saved value, and saves the result to session state
-    st.session_state.save_queue_range = st.slider("Your Queue Preference (min)", min_value=0, max_value=120, value=st.session_state.save_queue_range, key='d_queue')
+    st.session_state.save_queue_range = st.slider("Your Queue Preference (min)", min_value=0, max_value=120, value=st.session_state.save_queue_range, key='input_queue_range')
  
     # Show a toggle switch to enable the height filter and save its on/off state to session state; outputs as a boolean (T/F)
-    st.session_state.height_enable = st.toggle("Enable Height Restriction", value=st.session_state.height_enable, key='d_h_enable')
+    st.session_state.height_enable = st.toggle("Enable Height Restriction", value=st.session_state.height_enable, key='input_height_toggle')
  
     # Only if the height toggle is on
     if st.session_state.height_enable == True:
         # Show a range slider (0-250 cm) for the group's heights and save the chosen range to session state
-        st.session_state.save_height_range = st.slider("Your Group's Height Range (cm)", min_value=0, max_value=250, value=st.session_state.save_height_range, key='d_height')
+        st.session_state.save_height_range = st.slider("Your Group's Height Range (cm)", min_value=0, max_value=250, value=st.session_state.save_height_range, key='input_height_range')
     else:
        pass
      
     # Show a toggle for sorting results by queue time and save its on/off state to session state; outputs as boolean (T/F)
-    st.session_state.save_toggle_state = st.toggle("Sort by queue time", value=st.session_state.save_toggle_state, key='d_tog')
+    st.session_state.save_toggle_state = st.toggle("Sort by queue time", value=st.session_state.save_toggle_state, key='input_toggle_state')
       
     # Create two side-by-side columns for the two buttons
     c1, c2 = st.columns(2)
@@ -177,13 +177,13 @@ def find_recommendations(attractions_list, theme_choice, queue_choice): #edited
             check_theme = sorted(attraction["theme"])
             # Join the chosen themes into one comma-separated string; i.e (x1, x2, x3, ...)
             # Then sort its INDIVIDUAL CHARACTERS
-            sorted_theme_choice = sorted(", ".join(theme_choice))
+            sorteinput_theme_selection_choice = sorted(", ".join(theme_choice))
             # If:
             # - the two sorted character lists are identical,
             # - queue category matches, and
             # - the height passes
             # vvv i.e 'if True and True and True:'
-            if (sorted_theme_choice == check_theme) and (time in attraction['queue_time']) and check_height(attraction):
+            if (sorteinput_theme_selection_choice == check_theme) and (time in attraction['queue_time']) and check_height(attraction):
                 # Add the attraction to the results
                 out.append(attraction)
     return out
