@@ -166,23 +166,21 @@ def filter_recommendations_theme(attractions_list, theme_choice, queue_choice, t
     return out
     
 # Define a function that finds the top recommendations
-# Attractions matching the chosen themes EXACTLY
+# Attractions that have ALL of the chosen themes (they may have extra themes too)
 def find_recommendations(attractions_list, theme_choice, queue_choice):
     out = []
-    # Sort the chosen themes once, e.g. ['immersive', 'thrill']
-    sorted_theme_choice = sorted(theme_choice)
     # time as the for loop index
     for time in queue_choice:
         # attraction as the for loop index
         for attraction in attractions_list:
-            # Split the theme string "thrill, immersive" into a list of theme names,
-            # then sort it so the order doesn't matter
-            check_theme = sorted(attraction["theme"].split(", "))
-            # If:
-            # - the two sorted theme lists are identical,
-            # - queue category matches, and
-            # - the height passes
-            if (sorted_theme_choice == check_theme) and (time in attraction['queue_time']) and check_height(attraction):
-                # Add the attraction to the results
+            # Split "relaxation, sightseeing, thrill" into a list of theme names
+            attraction_themes = attraction["theme"].split(", ")
+            # Assume the attraction has every chosen theme until we find one it is missing
+            has_all_themes = True
+            for theme in theme_choice:
+                if theme not in attraction_themes:
+                    has_all_themes = False
+            # If it has all chosen themes, the queue category matches, and the height passes
+            if has_all_themes and (time in attraction['queue_time']) and check_height(attraction):
                 out.append(attraction)
     return out
