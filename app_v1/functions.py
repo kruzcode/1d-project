@@ -180,17 +180,21 @@ def find_recommendations_queue(attractions_list, theme_choice, queue_choice):
                 out.append(attraction)
     return out
 
-# Top recommendations, kept in the order they appear in the ATTRACTIONS list (not grouped by queue)
 def find_recommendations_theme(attractions_list, theme_choice, queue_choice):
-    out = []
-    # Outermost loop is the attraction, so queue time no longer controls the order
+    exact_matches = []
+    extra_theme_matches = []
     for attraction in attractions_list:
         attraction_themes = attraction["theme"].split(", ")
         has_all_themes = True
         for theme in theme_choice:
             if theme not in attraction_themes:
                 has_all_themes = False
-        # queue_choice is a list like ['short', 'medium'], so check the attraction's queue is in it
+        # queue_choice is a list like ['short', 'medium']
         if has_all_themes and (attraction['queue_time'] in queue_choice) and check_height(attraction):
-            out.append(attraction)
-    return out
+            # Same number of themes as chosen means it has no extra themes
+            if len(attraction_themes) == len(theme_choice):
+                exact_matches.append(attraction)
+            else:
+                extra_theme_matches.append(attraction)
+    # Join the two lists: exact matches first, then the ones with extra themes
+    return exact_matches + extra_theme_matches
