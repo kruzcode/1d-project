@@ -93,6 +93,7 @@ else:
 
 # attration is the for loop index in the second table
 
+# Check if seecond table is empty, if so, hide table
 # Display the heading text chosen above ("Our Attractions" or "You might also like...")
 if second_recs != []:
     st.write(table_2_header)
