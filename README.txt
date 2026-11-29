@@ -1,3 +1,9 @@
+
+Cohort Class: SC07 Team 7-12
+Kruz Chan Jun Hao - 1011946
+Reynard Yee Jing Hao - 1011897
+Pandya Aydin Jusuf Abinaya - 1011272
+
 OUR TICKETING WEB APP SYSTEM:
 A built in attraction recommendation system that recommends users attractions to visit based on the various requirements and preferences that they input.
 
