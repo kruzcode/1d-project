@@ -165,22 +165,32 @@ def filter_recommendations_theme(attractions_list, theme_choice, queue_choice, t
                     out.append(attraction)       
     return out
     
-# Define a function that finds the top recommendations
-# Attractions that have ALL of the chosen themes (they may have extra themes too)
-def find_recommendations(attractions_list, theme_choice, queue_choice):
+# Top recommendations, grouped by QUEUE TIME (short, then medium, then long)
+def find_recommendations_queue(attractions_list, theme_choice, queue_choice):
     out = []
-    # time as the for loop index
+    # Outermost loop is queue time, so results are grouped by queue category
     for time in queue_choice:
-        # attraction as the for loop index
         for attraction in attractions_list:
-            # Split "relaxation, sightseeing, thrill" into a list of theme names
             attraction_themes = attraction["theme"].split(", ")
-            # Assume the attraction has every chosen theme until we find one it is missing
             has_all_themes = True
             for theme in theme_choice:
                 if theme not in attraction_themes:
                     has_all_themes = False
-            # If it has all chosen themes, the queue category matches, and the height passes
             if has_all_themes and (time in attraction['queue_time']) and check_height(attraction):
                 out.append(attraction)
+    return out
+
+# Top recommendations, kept in the order they appear in the ATTRACTIONS list (not grouped by queue)
+def find_recommendations_theme(attractions_list, theme_choice, queue_choice):
+    out = []
+    # Outermost loop is the attraction, so queue time no longer controls the order
+    for attraction in attractions_list:
+        attraction_themes = attraction["theme"].split(", ")
+        has_all_themes = True
+        for theme in theme_choice:
+            if theme not in attraction_themes:
+                has_all_themes = False
+        # queue_choice is a list like ['short', 'medium'], so check the attraction's queue is in it
+        if has_all_themes and (attraction['queue_time'] in queue_choice) and check_height(attraction):
+            out.append(attraction)
     return out
