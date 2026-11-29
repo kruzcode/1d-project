@@ -15,7 +15,7 @@ def init_dialogue():
     st.session_state.queue_slide = 120
     st.session_state.height_range = (0,250)
     st.session_state.toggle = False
-   ''' st.session_state.height_enable = False'''
+   #st.session_state.height_enable = False
 
     # Reset all current to empty
     st.session_state.height_range_entry = (0, 250)
