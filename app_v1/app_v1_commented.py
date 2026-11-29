@@ -50,7 +50,11 @@ if options == []:
     top_recs = []
 else:
     # Find the top recommendations that match the selected themes, queue categories and height
-    top_recs = find_recommendations(ATTRACTIONS, options, queue_time)
+    # If the "Sort by queue time" toggle is on, group top recommendations by queue time
+    if st.session_state.toggle:
+        top_recs = find_recommendations_queue(ATTRACTIONS, options, queue_time)
+    else:
+        top_recs = find_recommendations_theme(ATTRACTIONS, options, queue_time)
     # If any top recommendations were found
     if top_recs:
         st.write("Your Top Recommendations")
