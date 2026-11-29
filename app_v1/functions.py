@@ -175,10 +175,10 @@ def find_recommendations(attractions_list, theme_choice, queue_choice): #edited
         for attraction in attractions_list:
             # Sort the characters of the attraction's theme string
             # 'sorted()' on a string returns a sorted list of its INDIVIDUAL CHARACTERS
-            check_theme = sorted(attraction["theme"])
+            check_theme = sorted(attraction["theme"].split(", "))
             # Join the chosen themes into one comma-separated string; i.e (x1, x2, x3, ...)
             # Then sort its INDIVIDUAL CHARACTERS
-            sorted_theme_choice = sorted(", ".join(theme_choice))
+            sorted_theme_choice = sorted(theme_choice)
             # If:
             # - the two sorted character lists are identical,
             # - queue category matches, and
