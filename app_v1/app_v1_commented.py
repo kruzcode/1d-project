@@ -15,11 +15,11 @@ st.image("po.jpg")
  
 # Dictionary of the default value for each setting stored in session state
 DEFAULTS = {
-    "saved_theme_selection": [],
-    "saved_queue_range": 120,
-    "saved_height_saved_toggle_state_state": False,
-    "saved_height_range": (0, 250),
-    "saved_toggle_state": False,
+    "theme_filter": [],
+    "queue_slide": 120,
+    "height_enable": False,
+    "height_range": (0, 250),
+    "toggle": False,
 }
 
 # Loop over every setting name in DEFAULTS
@@ -35,10 +35,10 @@ if st.button("⚙️ Filters", key="open_filters"):
     filter_dialog()
  
 # Make a list copy of all the themes the user selected in the filter dialog which we obtain previously
-options = list( st.session_state.saved_theme_selection )  
+options = list( st.session_state.theme_filter )  
 
 # Convert the queue slider value into the list of acceptable queue categories using the pre-defined function 'queue_cat()'
-queue_time = queue_cat(st.session_state.saved_queue_range)
+queue_time = queue_cat(st.session_state.queue_slide)
 
 # If the user has not selected any themes
 if options == []:
@@ -84,8 +84,8 @@ else:
  
 # Display the heading text chosen above ("Our Attractions" or "You might also like...")
 st.write(table_2_header)
-# If the "Sort by queue time" saved_toggle_state is on
-if st.session_state.saved_toggle_state:
+# If the "Sort by queue time" toggle is on
+if st.session_state.toggle:
     # Build the second list sorted/grouped by QUEUE TIME
     second_recs = filter_recommendations_queue(ATTRACTIONS, options, queue_time, top_recs)
 else:
