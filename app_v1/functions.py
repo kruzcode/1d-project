@@ -167,23 +167,21 @@ def filter_recommendations_theme(attractions_list, theme_choice, queue_choice, t
     
 # Define a function that finds the top recommendations
 # Attractions matching the chosen themes EXACTLY
-def find_recommendations(attractions_list, theme_choice, queue_choice): #edited
+def find_recommendations(attractions_list, theme_choice, queue_choice):
     out = []
+    # Sort the chosen themes once, e.g. ['immersive', 'thrill']
+    sorted_theme_choice = sorted(theme_choice)
     # time as the for loop index
     for time in queue_choice:
         # attraction as the for loop index
         for attraction in attractions_list:
-            # Sort the characters of the attraction's theme string
-            # 'sorted()' on a string returns a sorted list of its INDIVIDUAL CHARACTERS
+            # Split the theme string "thrill, immersive" into a list of theme names,
+            # then sort it so the order doesn't matter
             check_theme = sorted(attraction["theme"].split(", "))
-            # Join the chosen themes into one comma-separated string; i.e (x1, x2, x3, ...)
-            # Then sort its INDIVIDUAL CHARACTERS
-            sorted_theme_choice = sorted(theme_choice)
             # If:
-            # - the two sorted character lists are identical,
+            # - the two sorted theme lists are identical,
             # - queue category matches, and
             # - the height passes
-            # vvv i.e 'if True and True and True:'
             if (sorted_theme_choice == check_theme) and (time in attraction['queue_time']) and check_height(attraction):
                 # Add the attraction to the results
                 out.append(attraction)
