@@ -1,0 +1,189 @@
+'''
+Cohort Class: SC07 Team 7-12
+Kruz Chan Jun Hao - 1011946
+Reynard Yee Jing Hao - 1011897
+Pandya Aydin Jusuf Abinaya - 1011272
+'''
+
+import streamlit as st
+from attractions_dict import *
+# Define a function that resets all filters back to their defaults (used by the "Clear Selections" button)
+def init_dialogue():      
+    # Reset all saved to empty
+    # Reset the saved theme selection to empty
+    st.session_state.theme_filter = []
+    st.session_state.queue_slide = 120
+    st.session_state.height_range = (0,250)
+    st.session_state.toggle = False
+
+    # Reset all current to empty
+    st.session_state.d_height = (0, 250)
+    st.session_state.d_theme = [] 
+    st.session_state.d_queue = 120
+    st.session_state.d_h_enable = False
+    st.session_state.d_tog = False
+
+# Decorator: turns the function below into a pop-up dialog titled "Filters" that can't be dismissed by clicking outside it
+@st.dialog("Filters", dismissible=False)  
+ # Define the function that builds the contents of the filter pop-up
+def filter_dialog():
+    # Show multi-select pill buttons for themes and save the chosen themes to session state
+    st.session_state.theme_filter = st.pills(
+        # The label of the pills widget (hidden below)
+        "Themes",
+        options=all_themes, 
+        # Allow selecting more than one pill at once
+        selection_mode="multi",
+        # Pre-select whatever themes were previously chosen
+        default=st.session_state.theme_filter,
+        # Hide the label text so only the pills are visible
+        label_visibility="collapsed",
+        # Unique key called 'd_theme' that identifies this widget in session state
+        key='d_theme')
+    # Show a slider for queue preference, which starts at the saved value, and saves the result to session state
+    st.session_state.queue_slide = st.slider("Your Queue Preference (min)", min_value=0, max_value=120, value=st.session_state.queue_slide, key='d_queue')
+ 
+    # Show a toggle switch to enable the height filter and save its on/off state to session state; outputs as a boolean (T/F)
+    st.session_state.height_enable = st.toggle("Enable Height Restriction", value=st.session_state.height_enable, key='d_h_enable')
+ 
+    # Only if the height toggle is on
+    if st.session_state.height_enable == True:
+        # Show a range slider (0-250 cm) for the group's heights and save the chosen range to session state
+        st.session_state.height_range = st.slider("Your Group's Height Range (cm)", min_value=0, max_value=250, value=st.session_state.height_range, key='d_height')
+    else:
+       pass
+     
+    # Show a toggle for sorting results by queue time and save its on/off state to session state; outputs as boolean (T/F)
+    st.session_state.toggle = st.toggle("Sort by queue time", value=st.session_state.toggle, key='d_tog')
+      
+    # Create two side-by-side columns for the two buttons
+    c1, c2 = st.columns(2)
+    with c1:
+        # Add a "Clear Selections" button that resets all filters when clicked
+        clear_button = st.button("Clear Selections", type="primary", width="stretch", on_click=init_dialogue)    
+
+    with c2:
+        # Add a full-width primary "Save & Close" button
+        close_button = st.button("Save & Close", type="primary", width="stretch")
+     
+    # If  "Save & Close" button was clicked
+    if close_button:
+        # re-run the app and apply the saved filters
+        st.rerun()
+
+# Define a function that filters by height requirement
+def check_height(attraction):
+    # If the height restriction filter is toggled on
+    if st.session_state.height_enable == True:
+        # check if height range fits the attraction's allowed range; outputs boolean
+        # 'attraction_height' is later defined in line 220
+        # 'height_restriction() is defined later on in line 231
+        check_height = height_restriction(st.session_state.height_range, attraction_height(attraction))
+    else:
+        # every attraction passes, so the result is True
+        check_height = True
+    # do this rather than just return True' because check_height will be used in steps further down, so helps with labelling
+    return check_height
+
+# Define a function that converts an attraction's height text (e.g. "102-250 cm") into a (low, high) pair of numbers - as a text
+def attraction_height(r):
+    # Take the height text, removes "cm", and trim spaces
+    # Consider changing the variable named "str" as it shadows Python's built-in str function (?)
+    str = r["height_restriction"].replace("cm", "").strip()
+    low, high = str.split("-")
+    # Return both values converted to whole numbers, now as a tuple
+    return (int(low), int(high))
+
+# Define a function that checks whether the group's height range fits inside the attraction's allowed range
+# height_res is height restriction & height_ran is height range
+def height_restriction(height_ran, height_res):
+    # Unpack the ATTRACTION'S ALLOWED RANGE into its minimum (x1) and maximum (x2)
+    x1, x2 = height_res
+    # Unpack the USER'S CHOSEN RANGE into its minimum (y1) and maximum (y2)
+    y1, y2 = height_ran
+    if (x1 <= y1) and (x2 >= y2):
+        return True
+    else:
+        return False
+
+    
+# Define a function that turns a queue time in minutes into a list of acceptable queue categories
+def queue_cat(t):
+    # initialise (define) cat as an empty list
+    cat = []
+    if t >= 0:
+        cat.append('short')
+    if t > 40:
+        cat.append('medium')
+    if t > 80:
+        cat.append('long')
+    return cat
+
+ # Define a function that finds extra recommendations, ordered with QUEUE TIME as the outermost loop
+# Used when sorting by queue time
+def filter_recommendations_queue(attractions_list, theme_choice, queue_choice, top_rec):
+    # Initialise out as an empty list
+    out = []
+    # Loop over each acceptable queue category
+    # Outermost loop, so results are grouped by QUEUE TIME
+    # time is set as the for loop index
+    for time in queue_choice:                      
+        # theme is set as the for loop index
+        for theme in theme_choice:                
+            # attraction is set as the for loop index
+            for attraction in attractions_list:    
+                # If:
+                # - theme matches,
+                # - height passes,
+                # - queue category matches, and
+                # - attraction isn't already in the results/top_recs
+                if (theme in attraction["theme"]) and check_height(attraction) and (time in attraction['queue_time']) and (attraction not in out) and (attraction not in top_rec):
+                    # Add the attraction to the results
+                    out.append(attraction)       
+    return out
+
+# Define a function that finds extra recommendations, ordered with THEME as the outermost loop
+# Used when NOT sorting by queue time
+def filter_recommendations_theme(attractions_list, theme_choice, queue_choice, top_rec):
+    # Initialise out as an empty list (again)
+    out = []
+    # Loop over each chosen theme
+    # Outermost loop, so results are grouped by THEME
+    for theme in theme_choice:                      
+        # time set as the for loop index
+        for time in queue_choice:                
+            # attraction set as the for loop index
+            for attraction in attractions_list:    
+                # If:
+                # - theme matches,
+                # - height passes,
+                # - queue category matches, and
+                # - attraction isn't already in the results/top_recs
+                if (theme in attraction["theme"]) and check_height(attraction) and (time in attraction['queue_time']) and (attraction not in out) and (attraction not in top_rec):
+                    # ...add the attraction to the results
+                    out.append(attraction)       
+    return out
+    
+# Define a function that finds the top recommendations
+# Attractions matching the chosen themes EXACTLY
+def find_recommendations(attractions_list, theme_choice, queue_choice): #edited
+    out = []
+    # time as the for loop index
+    for time in queue_choice:
+        # attraction as the for loop index
+        for attraction in attractions_list:
+            # Sort the characters of the attraction's theme string
+            # 'sorted()' on a string returns a sorted list of its INDIVIDUAL CHARACTERS
+            check_theme = sorted(attraction["theme"])
+            # Join the chosen themes into one comma-separated string; i.e (x1, x2, x3, ...)
+            # Then sort its INDIVIDUAL CHARACTERS
+            sorted_theme_choice = sorted(", ".join(theme_choice))
+            # If:
+            # - the two sorted character lists are identical,
+            # - queue category matches, and
+            # - the height passes
+            # vvv i.e 'if True and True and True:'
+            if (sorted_theme_choice == check_theme) and (time in attraction['queue_time']) and check_height(attraction):
+                # Add the attraction to the results
+                out.append(attraction)
+    return out
