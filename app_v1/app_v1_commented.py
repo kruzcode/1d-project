@@ -1,3 +1,10 @@
+'''
+Cohort Class: SC07 Team 7-12
+Kruz Chan Jun Hao - 1011946
+Reynard Yee Jing Hao - 1011897
+Pandya Aydin Jusuf Abinaya - 1011272
+'''
+
 import streamlit as st
 from attractions_dict import all_themes, ATTRACTIONS
 from functions import *

@@ -1,3 +1,9 @@
+'''
+Cohort Class: SC07 Team 7-12
+Kruz Chan Jun Hao - 1011946
+Reynard Yee Jing Hao - 1011897
+Pandya Aydin Jusuf Abinaya - 1011272
+'''
 all_themes = ['immersive', 'thrill', 'sightseeing', 'relaxation']
 
 ATTRACTIONS = [
