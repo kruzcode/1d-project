@@ -82,8 +82,7 @@ else:
     # NOTE that this is still WITHIN the else statement block
     table_2_header = 'You might also like...'
  
-# Display the heading text chosen above ("Our Attractions" or "You might also like...")
-st.write(table_2_header)
+
 # If the "Sort by queue time" toggle is on
 if st.session_state.toggle:
     # Build the second list sorted/grouped by QUEUE TIME
@@ -93,25 +92,30 @@ else:
     second_recs = filter_recommendations_theme(ATTRACTIONS, options, queue_time, top_recs)
 
 # attration is the for loop index in the second table
-for attraction in second_recs:
-    # Create a bordered box/card for this attraction
-    with st.container(border=True):
-        # Show the attraction's name as a SUBheading
-        st.subheader(attraction["name"])
-        # Show the attraction's description
-        st.write(attraction["description"])
-        
-        # Create three side-by-side columns for the details
-        col1, col2, col3 = st.columns(3)
-        # In column 1
-        with col1:
-            # Show the theme(s) as small caption text
-            st.caption(f"🎯 **Theme:** {attraction['theme']}")
-        # In column 2
-        with col2:
-            # Show the queue category as small caption text
-            st.caption(f"⏱️ **Queue:** {attraction['queue_time']}")
-        # In column 3
-        with col3:
-            # Show the height restriction as small caption text
-            st.caption(f"📏 **Height:** {attraction['height_restriction']}")
+
+# Display the heading text chosen above ("Our Attractions" or "You might also like...")
+if second_recs != []:
+    st.write(table_2_header)
+    
+    for attraction in second_recs:
+        # Create a bordered box/card for this attraction
+        with st.container(border=True):
+            # Show the attraction's name as a SUBheading
+            st.subheader(attraction["name"])
+            # Show the attraction's description
+            st.write(attraction["description"])
+            
+            # Create three side-by-side columns for the details
+            col1, col2, col3 = st.columns(3)
+            # In column 1
+            with col1:
+                # Show the theme(s) as small caption text
+                st.caption(f"🎯 **Theme:** {attraction['theme']}")
+            # In column 2
+            with col2:
+                # Show the queue category as small caption text
+                st.caption(f"⏱️ **Queue:** {attraction['queue_time']}")
+            # In column 3
+            with col3:
+                # Show the height restriction as small caption text
+                st.caption(f"📏 **Height:** {attraction['height_restriction']}")
