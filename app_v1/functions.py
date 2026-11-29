@@ -11,50 +11,51 @@ from attractions_dict import *
 def init_dialogue():      
     # Reset all saved to empty
     # Reset the saved theme selection to empty
-    st.session_state.theme_filter = []
-    st.session_state.queue_slide = 120
-    st.session_state.height_range = (0,250)
-    st.session_state.toggle = False
+    st.session_state.saved_theme_selection = []
+    st.session_state.saved_queue_range = 120
+    st.session_state.saved_height_range = (0,250)
+    st.session_state.saved_toggle_state = False
+    st.session_state.saved_height_toggle_state = False
 
     # Reset all current to empty
-    st.session_state.d_height = (0, 250)
-    st.session_state.d_theme = [] 
-    st.session_state.d_queue = 120
-    st.session_state.d_h_enable = False
-    st.session_state.d_tog = False
+    st.session_state.height_range_entry = (0, 250)
+    st.session_state.theme_selection_entry = [] 
+    st.session_state.queue_range_entry = 120
+    st.session_state.height_toggle_entry = False
+    st.session_state.toggle_state_entry = False
 
 # Decorator: turns the function below into a pop-up dialog titled "Filters" that can't be dismissed by clicking outside it
 @st.dialog("Filters", dismissible=False)  
  # Define the function that builds the contents of the filter pop-up
 def filter_dialog():
     # Show multi-select pill buttons for themes and save the chosen themes to session state
-    st.session_state.theme_filter = st.pills(
+    st.session_state.saved_theme_selection = st.pills(
         # The label of the pills widget (hidden below)
         "Themes",
         options=all_themes, 
         # Allow selecting more than one pill at once
         selection_mode="multi",
         # Pre-select whatever themes were previously chosen
-        default=st.session_state.theme_filter,
+        default=st.session_state.saved_theme_selection,
         # Hide the label text so only the pills are visible
         label_visibility="collapsed",
         # Unique key called 'd_theme' that identifies this widget in session state
-        key='d_theme')
+        key='theme_selection_entry')
     # Show a slider for queue preference, which starts at the saved value, and saves the result to session state
-    st.session_state.queue_slide = st.slider("Your Queue Preference (min)", min_value=0, max_value=120, value=st.session_state.queue_slide, key='d_queue')
+    st.session_state.saved_queue_range = st.slider("Your Queue Preference (min)", min_value=0, max_value=120, value=st.session_state.saved_queue_range, key='queue_range_entry')
  
     # Show a toggle switch to enable the height filter and save its on/off state to session state; outputs as a boolean (T/F)
-    st.session_state.height_enable = st.toggle("Enable Height Restriction", value=st.session_state.height_enable, key='d_h_enable')
+    st.session_state.saved_height_toggle_state = st.toggle("Enable Height Restriction", value=st.session_state.saved_height_toggle_state, key='height_toggle_entry')
  
     # Only if the height toggle is on
-    if st.session_state.height_enable == True:
+    if st.session_state.saved_height_toggle_state == True:
         # Show a range slider (0-250 cm) for the group's heights and save the chosen range to session state
-        st.session_state.height_range = st.slider("Your Group's Height Range (cm)", min_value=0, max_value=250, value=st.session_state.height_range, key='d_height')
+        st.session_state.saved_height_range = st.slider("Your Group's Height Range (cm)", min_value=0, max_value=250, value=st.session_state.height_range, key='height_range_entry')
     else:
        pass
      
     # Show a toggle for sorting results by queue time and save its on/off state to session state; outputs as boolean (T/F)
-    st.session_state.toggle = st.toggle("Sort by queue time", value=st.session_state.toggle, key='d_tog')
+    st.session_state.saved_toggle_state = st.toggle("Sort by queue time", value=st.session_state.toggle, key='toggle_state_entry')
       
     # Create two side-by-side columns for the two buttons
     c1, c2 = st.columns(2)
@@ -74,7 +75,7 @@ def filter_dialog():
 # Define a function that filters by height requirement
 def check_height(attraction):
     # If the height restriction filter is toggled on
-    if st.session_state.height_enable == True:
+    if st.session_state.saved_height_toggle_state == True:
         # check if height range fits the attraction's allowed range; outputs boolean
         # 'attraction_height' is later defined in line 220
         # 'height_restriction() is defined later on in line 231
