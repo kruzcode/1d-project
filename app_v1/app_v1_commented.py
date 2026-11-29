@@ -24,7 +24,7 @@ for key in DEFAULTS:
 
 # Show a "⚙️ Filters" button on the page; if it is clicked
 if st.button("⚙️ Filters", key="open_filters"):
-    # open the filter pop-up dialog as seen in line 155
+    # open the filter pop-up dialog as seen in line 29 in functions.py file
     filter_dialog()
  
 # Make a list copy of all the themes the user selected in the filter dialog which we obtain previously
@@ -38,7 +38,7 @@ if options == []:
     # Treat it as "all themes" selected
     options=all_themes
     # Set the heading for the list below to "Our Attractions"
-    table_2 = 'Our Attractions'
+    table_2_header = 'Our Attractions'
     # Set top_recs as empty if options chosen is none
     top_recs = []
 else:
@@ -73,10 +73,10 @@ else:
     
     # Set the heading for the list below to "You might also like..."
     # NOTE that this is still WITHIN the else statement block
-    table_2 = 'You might also like...'
+    table_2_header = 'You might also like...'
  
 # Display the heading text chosen above ("Our Attractions" or "You might also like...")
-st.write(table_2)
+st.write(table_2_header)
 # If the "Sort by queue time" toggle is on
 if st.session_state.toggle:
     # Build the second list sorted/grouped by QUEUE TIME
