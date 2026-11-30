@@ -143,7 +143,7 @@ def filter_recommendations_queue(attractions_list, theme_choice, queue_choice, t
     return out
 
 # Define a function that finds extra recommendations, ordered with THEME as the outermost loop
-# Used when NOT sorting by queue time
+# Used when NOT sorting by queue time - ie the DEFAULT sorting.
 def filter_recommendations_theme(attractions_list, theme_choice, queue_choice, top_rec):
     # Initialise out as an empty list in this function
     out = []
