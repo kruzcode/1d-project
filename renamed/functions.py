@@ -63,12 +63,12 @@ def show_filter_dialog():
 
     with right_column:
         # Add a full-width primary "Save & Close" button
-        close_button = st.button("Save & Close", type="primary", width="stretch")
+        close_button = st.button("Save & Close", type="primary", width="stretch", on_click = st.rerun)
 
     # If "Save & Close" button was clicked
-    if close_button:
+  #  if close_button:
         # re-run the app and apply the saved filters
-        st.rerun()
+#        st.rerun()
 
 # Define a function that checks whether an attraction passes the height filter
 def passes_height_filter(attraction):
