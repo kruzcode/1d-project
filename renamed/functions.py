@@ -128,7 +128,7 @@ def find_other_recs_by_queue(all_attractions, chosen_themes, allowed_queues, top
                 # - height passes,
                 # - queue category matches, and
                 # - attraction isn't already in the results/top_recs
-                if (theme in attraction["theme"]) and passes_height_filter(attraction) and (queue_category in attraction['queue_time']) and (attraction not in results) and (attraction not in top_recs):
+                if (attraction["theme"] in theme) and passes_height_filter(attraction) and (attraction['queue_time'] in queue_category) and (attraction not in results) and (attraction not in top_recs):
                     # Add the attraction to the results
                     results.append(attraction)
     return results
