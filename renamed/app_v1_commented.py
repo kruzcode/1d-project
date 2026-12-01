@@ -93,7 +93,7 @@ if st.session_state.saved_sort_toggle_state:
     other_recs = find_other_recs_by_queue(ATTRACTIONS, chosen_themes, allowed_queues, top_recs)
 else:
     # Build the second list sorted/grouped by THEME
-    other_recs = find_other_recs_by_theme(ATTRACTIONS, chosen_themes, allowed_queues, top_recs)
+    other_recs = find_other_recs_by_queue(ATTRACTIONS, allowed_queues, chosen_themes, top_recs)
 
 # Check if the second list is empty; if so, hide it
 # Otherwise display the heading text chosen above ("Our Attractions" or "You might also like...")
